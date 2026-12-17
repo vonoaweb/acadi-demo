@@ -116,6 +116,23 @@ img{display:block;max-width:100%}
 .gigante{font-family:var(--d);font-size:27vw;line-height:.78;letter-spacing:-.04em;margin:12vh 0 0 -1vw;color:#ecebe6;white-space:nowrap}
 .gigante span{display:inline-block}
 .aviso{display:flex;justify-content:space-between;color:#8f97b0;font-size:12px;margin-top:18px}
+.redes{margin-top:7vh}
+.redes .cap{margin-bottom:14px}
+.redes ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(236,235,230,.2)}
+.redes li{border-right:1px solid rgba(236,235,230,.2)}
+.redes li:last-child{border-right:0}
+.redes a{display:flex;flex-direction:column;gap:6px;padding:22px 18px 22px 0;margin-left:18px;transition:color .3s}
+.redes li:first-child a{margin-left:0}
+.redes .r-n{font-family:var(--d);font-size:clamp(24px,2.4vw,38px);line-height:1;display:flex;justify-content:space-between;align-items:baseline}
+.redes .r-n i{font-style:normal;font-size:.6em;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.redes .r-h{font-size:13px;color:#9aa3bd}
+.redes a:hover .r-n i{transform:translate(4px,-4px)}
+.redes a:hover .r-h{color:#ecebe6}
+.mas{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--claro);border-bottom:1px solid var(--claro);padding:22px 0;margin-top:2vh}
+.mas p{font-family:var(--d);font-size:clamp(22px,2.2vw,34px);line-height:1.1}
+.mas div{display:flex;gap:10px;flex-wrap:wrap}
+.mas a{border:1px solid var(--tinta);border-radius:99px;padding:10px 18px;transition:background .25s,color .25s;white-space:nowrap}
+.mas a:hover{background:var(--tinta);color:var(--papel)}
 
 /* ---------- visor de planos ---------- */
 .visor{position:fixed;inset:0;z-index:100;background:#1d1c1a;color:#ecebe6;display:grid;grid-template-rows:auto 1fr auto;opacity:0;pointer-events:none;transition:opacity .35s}
@@ -188,6 +205,11 @@ img{display:block;max-width:100%}
   .contacto{padding:12vh 18px 24px}
   .contacto .datos{grid-template-columns:1fr 1fr}
   .aviso{flex-direction:column;gap:4px}
+  .redes ul{grid-template-columns:1fr}
+  .redes li{border-right:0;border-bottom:1px solid rgba(236,235,230,.2)}
+  .redes a{flex-direction:row;justify-content:space-between;align-items:baseline;margin-left:0;padding:16px 0}
+  .redes .r-n{font-size:26px;gap:10px}
+  .mas{flex-direction:column;align-items:flex-start}
 }
 </style>
 </head>
@@ -237,6 +259,7 @@ img{display:block;max-width:100%}
   <section class="proyectos" id="proyectos">
     <div class="titulo"><h2>Proyectos</h2><span class="cap" style="color:var(--gris)">Toca cualquier plano o lámina para verlo en grande</span></div>
     <div id="paneles"></div>
+    <div class="mas"><p>Más proyectos y avances de obra en nuestras redes.</p><div><a href="https://www.instagram.com/acadimx/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://mx.pinterest.com/acadimx/" target="_blank" rel="noopener">Pinterest ↗</a><a href="https://www.facebook.com/ACADIGDL" target="_blank" rel="noopener">Facebook ↗</a></div></div>
   </section>
 
   <!-- 5 · Servicios -->
@@ -259,8 +282,9 @@ img{display:block;max-width:100%}
       <div><b>Correo</b><a href="mailto:contacto@acadi.mx">contacto@acadi.mx</a></div>
       <div><b>Horario</b>Lunes a domingo, 8:00 a 20:00</div>
     </div>
+    <div class="redes"><p class="cap">Síguenos en redes</p><ul><li><a href="https://www.instagram.com/acadimx/" target="_blank" rel="noopener"><span class="r-n">Instagram <i>↗</i></span><span class="r-h">@acadimx</span></a></li><li><a href="https://www.facebook.com/ACADIGDL" target="_blank" rel="noopener"><span class="r-n">Facebook <i>↗</i></span><span class="r-h">ACADIGDL</span></a></li><li><a href="https://mx.pinterest.com/acadimx/" target="_blank" rel="noopener"><span class="r-n">Pinterest <i>↗</i></span><span class="r-h">acadimx</span></a></li><li><a href="https://www.threads.com/@acadimx" target="_blank" rel="noopener"><span class="r-n">Threads <i>↗</i></span><span class="r-h">@acadimx</span></a></li><li><a href="https://x.com/acadimx" target="_blank" rel="noopener"><span class="r-n">X <i>↗</i></span><span class="r-h">@acadimx</span></a></li></ul></div>
     <div class="gigante" id="gigante" aria-hidden="true"><span>A</span><span>C</span><span>A</span><span>D</span><span>I</span></div>
-    <div class="aviso"><span><a href="https://www.instagram.com/acadimx/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/ACADIGDL" target="_blank" rel="noopener">Facebook</a> · <a href="https://mx.pinterest.com/acadimx/_created/" target="_blank" rel="noopener">Pinterest</a></span><span>Muestra de rediseño hecha por Vonoa · no es el sitio oficial</span></div>
+    <div class="aviso"><span>© ACADI · Acabados + Diseño + Arquitectura</span><span>Muestra de rediseño hecha por Vonoa · no es el sitio oficial</span></div>
   </section>
 </main>
 
