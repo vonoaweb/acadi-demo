@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACADI · Acabados + Diseño + Arquitectura</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Muestra de rediseño del sitio de ACADI preparada por Vonoa. No es el sitio oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Questrial&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#ecebe6; --tinta:#1a1a1a; --gris:#8d8a83; --claro:#c9c6be; --azul:#1c2643;
+  --d:"Questrial","Century Gothic",sans-serif; --t:"Inter Tight",Helvetica,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{background:var(--papel);color:var(--tinta);font-family:var(--t);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.cap{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- barra ---------- */
+.barra{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:rgba(236,235,230,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.barra .logo img{height:34px;width:auto;mix-blend-mode:multiply}
+.barra nav{display:flex;gap:28px}
+.barra nav a{position:relative}
+.barra nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.barra nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.pill{background:var(--tinta);color:var(--papel);padding:9px 16px;border-radius:99px}
+.pill::after{display:none}
+
+/* ---------- portada: la recámara que se arma ---------- */
+.armado{position:relative;height:100vh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr) minmax(0,.8fr);align-items:center;padding:90px 32px 32px;gap:24px}
+.armado h1{font-family:var(--d);font-weight:400;font-size:clamp(36px,3.5vw,60px);line-height:1.02;letter-spacing:-.02em;align-self:start;margin-top:4vh}
+.armado h1 .l{display:block;overflow:hidden}
+.armado h1 .l span{display:block}
+.armado .bajada{margin-top:24px;max-width:28ch;color:#55524c}
+.escena{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.escena svg{width:100%;height:auto;max-height:74vh;overflow:visible}
+.etapas{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:22px;color:var(--claro)}
+.etapas span{transition:color .3s}
+.etapas span.on{color:var(--tinta)}
+.piezas{align-self:center;justify-self:end;width:100%;max-width:300px}
+.piezas h2{font-family:var(--d);font-weight:400;font-size:22px;margin-bottom:4px}
+.piezas .sub{color:var(--gris);margin-bottom:18px}
+.piezas ol{list-style:none;border-top:1px solid var(--claro)}
+.piezas li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--claro);color:var(--claro);transition:color .35s}
+.piezas li.on{color:var(--tinta)}
+.piezas li .n{font-size:12px;padding-top:2px}
+.piezas li .t{font-size:12px;color:inherit;opacity:.8;text-align:right}
+.desliza{position:absolute;left:32px;bottom:32px;color:var(--gris)}
+
+/* ---------- frase que se pinta ---------- */
+.frase{padding:22vh 32px 18vh}
+.frase p{font-family:var(--d);font-size:clamp(30px,4vw,64px);line-height:1.08;letter-spacing:-.015em;max-width:1200px}
+.frase .w{color:var(--claro)}
+.frase .meta{display:flex;gap:60px;margin-top:60px;color:#55524c}
+
+/* ---------- lámina ---------- */
+.lamina{padding:0 32px 18vh}
+.lamina .marco{overflow:hidden;background:#fff;clip-path:inset(12% 18% 12% 18%)}
+.lamina img{width:100%;height:auto;transform:scale(1.18)}
+.lamina .pie{display:flex;justify-content:space-between;padding-top:14px;color:#55524c}
+
+/* ---------- proyectos apilados ---------- */
+.proyectos{padding:0 32px 10vh}
+.proyectos .titulo{display:flex;justify-content:space-between;align-items:end;margin-bottom:5vh}
+.proyectos h2{font-family:var(--d);font-weight:400;font-size:clamp(56px,9vw,150px);line-height:.9;letter-spacing:-.03em}
+.panel{position:sticky;top:84px;height:calc(100vh - 116px);min-height:520px;margin-bottom:6vh;display:grid;grid-template-columns:1.45fr 1fr;background:#f6f5f1;border:1px solid #dcd9d1;transform-origin:center top;will-change:transform}
+.panel .fig{position:relative;overflow:hidden;background:#fff;cursor:pointer}
+.panel .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}
+.panel .fig img.cover{object-fit:cover}
+.panel .fig img.off{opacity:0}
+.panel .fig .num{position:absolute;left:16px;bottom:14px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--gris);background:rgba(255,255,255,.85);padding:2px 6px}
+.panel .info{background:#3d3b37;color:#ecebe6;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
+.panel .info h3{font-family:var(--d);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1}
+.panel .info .tipo{color:#bdb9b0;margin-top:10px}
+.panel dl{display:grid;grid-template-columns:110px 1fr;font-size:13px}
+.panel dt,.panel dd{padding:9px 0;border-top:1px solid #5a5751}
+.panel dt{color:#a9a59c}
+
+/* ---------- servicios ---------- */
+.servicios{padding:14vh 32px}
+.servicios .cap{color:var(--gris);margin-bottom:30px}
+.fila{display:grid;grid-template-columns:70px 1fr 1fr;align-items:baseline;border-top:1px solid var(--claro);padding:26px 0;cursor:default}
+.fila:last-child{border-bottom:1px solid var(--claro)}
+.fila .n{color:var(--gris)}
+.fila h3{font-family:var(--d);font-weight:400;font-size:clamp(34px,4.4vw,72px);line-height:1;letter-spacing:-.02em;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fila p{color:#55524c;max-width:44ch;transition:color .4s}
+.fila:hover h3{transform:translateX(18px)}
+.fila:hover p{color:var(--tinta)}
+.nota{margin-top:24px;color:#55524c}
+
+/* ---------- contacto ---------- */
+.contacto{background:var(--azul);color:#ecebe6;padding:16vh 32px 32px}
+.contacto .cap{color:#9aa3bd}
+.contacto .grande{font-family:var(--d);font-size:clamp(44px,8vw,140px);line-height:.95;letter-spacing:-.03em;margin:24px 0 8vh}
+.contacto .grande a{display:inline-block;border-bottom:2px solid rgba(236,235,230,.25);transition:border-color .3s}
+.contacto .grande a:hover{border-color:#ecebe6}
+.contacto .datos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;color:#c4c8d6;border-top:1px solid rgba(236,235,230,.2);padding-top:24px}
+.contacto .datos b{display:block;color:#ecebe6;font-weight:400;margin-bottom:4px}
+.gigante{font-family:var(--d);font-size:27vw;line-height:.78;letter-spacing:-.04em;margin:12vh 0 0 -1vw;color:#ecebe6;white-space:nowrap}
+.gigante span{display:inline-block}
+.aviso{display:flex;justify-content:space-between;color:#8f97b0;font-size:12px;margin-top:18px}
+
+dialog{border:0;padding:0;margin:auto;max-width:min(1334px,94vw);background:#fff}
+dialog::backdrop{background:rgba(236,235,230,.96)}
+dialog img{width:100%;height:auto}
+dialog button{position:fixed;top:22px;right:32px}
+
+/* ---------- celular ---------- */
+@media (max-width:900px){
+  .barra{padding:16px 18px}
+  .barra nav a:not(.pill){display:none}
+  .armado{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:76px 18px 18px;gap:6px}
+  .armado h1{font-size:34px;margin-top:0}
+  .armado .bajada{display:none}
+  .escena{flex-direction:column}
+  .escena svg{max-height:44vh}
+  .etapas{position:static;margin-top:4px;gap:14px;font-size:11px}
+  .piezas{max-width:none;justify-self:stretch}
+  .piezas h2,.piezas .sub{display:none}
+  .piezas ol{display:flex;flex-wrap:wrap;gap:4px 12px;border:0}
+  .piezas li{display:block;border:0;padding:0;font-size:12px}
+  .piezas li .n{margin-right:5px}
+  .piezas li .t{display:none}
+  .desliza{display:none}
+  .frase{padding:14vh 18px 12vh}
+  .frase .meta{flex-direction:column;gap:6px;margin-top:36px}
+  .lamina,.proyectos,.servicios{padding-left:18px;padding-right:18px}
+  .lamina .marco{clip-path:inset(6% 8% 6% 8%)}
+  .panel{grid-template-columns:1fr;grid-template-rows:1fr auto;top:70px;height:calc(100svh - 90px);min-height:0}
+  .panel .info{padding:20px}
+  .panel dl{display:none}
+  .fila{grid-template-columns:40px 1fr}
+  .fila p{grid-column:2;opacity:1;transform:none;margin-top:8px}
+  .contacto{padding:12vh 18px 24px}
+  .contacto .datos{grid-template-columns:1fr 1fr}
+  .aviso{flex-direction:column;gap:4px}
+}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <a class="logo" href="#"><img src="img/logo-acadi.png" width="714" height="379" alt="ACADI · Acabados + Diseño + Arquitectura"></a>
+  <nav aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#servicios">Servicios</a>
+    <a class="pill" href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1 · La recámara se arma al bajar -->
+  <section class="armado" id="armado" aria-label="Así diseñamos una recámara">
+    <div>
+      <h1><span class="l"><span>Primero</span></span><span class="l"><span>lo dibujamos.</span></span><span class="l"><span>Después lo</span></span><span class="l"><span>construimos.</span></span></h1>
+      <p class="bajada">Diseño interior, arquitectura y obra en Guadalajara, Querétaro y Tapachula.</p>
+    </div>
+    <div class="escena">
+      <svg id="iso" viewBox="150 -30 520 480" role="img" aria-label="Recámara en isométrico que se arma pieza por pieza"></svg>
+      <div class="etapas cap" id="etapas"><span>Planta</span><span>Muros</span><span>Piezas</span><span>Lámina</span></div>
+    </div>
+    <aside class="piezas">
+      <h2>Recámara principal</h2>
+      <p class="sub">Piezas de la lámina</p>
+      <ol id="lista"></ol>
+    </aside>
+    <span class="desliza cap">Desliza</span>
+  </section>
+
+  <!-- 2 · Frase -->
+  <section class="frase" id="estudio">
+    <p id="frase">ACADI diseña cada espacio antes de tocarlo: lo dibuja, elige cada pieza y dice dónde conseguirla. Después lo construye con su propio equipo, y le da mantenimiento.</p>
+    <div class="meta"><span>Dirección de diseño — Arq. Hanna Hdez. Gordillo</span><span>Todos los trabajos se pueden facturar</span></div>
+  </section>
+
+  <!-- 3 · La lámina real -->
+  <section class="lamina">
+    <div class="marco" id="lam-marco"><img id="lam-img" src="img/lamina-recppal.webp" width="1334" height="750" alt="Lámina de decoración de la recámara principal, por la Arq. Hanna Hdez. Gordillo"></div>
+    <div class="pie cap"><span>Así se entrega: la lámina de la recámara principal</span><span>Por Arq. Hanna Hdez. Gordillo</span></div>
+  </section>
+
+  <!-- 4 · Proyectos -->
+  <section class="proyectos" id="proyectos">
+    <div class="titulo"><h2>Proyectos</h2><span class="cap" style="color:var(--gris)">Toca la imagen para ver más</span></div>
+    <div id="paneles"></div>
+  </section>
+
+  <!-- 5 · Servicios -->
+  <section class="servicios" id="servicios">
+    <p class="cap">Servicios</p>
+    <div class="fila"><span class="n">01</span><h3>Diseño interior</h3><p>Planos, renders y lámina de decoración con cada pieza y la tienda donde se consigue.</p></div>
+    <div class="fila"><span class="n">02</span><h3>Arquitectura</h3><p>Diseño arquitectónico y planos para casas, departamentos, oficinas y locales.</p></div>
+    <div class="fila"><span class="n">03</span><h3>Obra y acabados</h3><p>Tablaroca, plafones, pintura e instalaciones, con personal capacitado y materiales de marcas reconocidas.</p></div>
+    <div class="fila"><span class="n">04</span><h3>Mantenimiento</h3><p>Albañilería, plomería y electricidad para casas, edificios y oficinas.</p></div>
+    <div class="fila"><span class="n">05</span><h3>D.R.O.</h3><p>Director Responsable de Obra: avala tu proyecto ante el municipio, vigila que se construya según los planos y gestiona los permisos.</p></div>
+  </section>
+
+  <!-- 6 · Contacto -->
+  <section class="contacto" id="contacto">
+    <p class="cap">Contacto</p>
+    <p class="grande">Cuéntanos de tu espacio.<br><a href="https://wa.me/523327895174">WhatsApp →</a></p>
+    <div class="datos">
+      <div><b>WhatsApp</b><a href="https://wa.me/523327895174">33 2789 5174</a></div>
+      <div><b>Oficina</b><a href="tel:+523315953530">33 1595 3530</a></div>
+      <div><b>Correo</b><a href="mailto:contacto@acadi.mx">contacto@acadi.mx</a></div>
+      <div><b>Horario</b>Lunes a domingo, 8:00 a 20:00</div>
+    </div>
+    <div class="gigante" id="gigante" aria-hidden="true"><span>A</span><span>C</span><span>A</span><span>D</span><span>I</span></div>
+    <div class="aviso"><span><a href="https://www.instagram.com/acadimx/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/ACADIGDL" target="_blank" rel="noopener">Facebook</a> · <a href="https://mx.pinterest.com/acadimx/_created/" target="_blank" rel="noopener">Pinterest</a></span><span>Muestra de rediseño hecha por Vonoa · no es el sitio oficial</span></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-label="Imagen completa"><button id="dlg-x" class="cap">Cerrar</button><img id="dlg-img" src="" alt=""></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+/* ============================================================
+   1. Recámara isométrica (inspirada en la lámina "Rec. Ppal.")
+   ============================================================ */
+const svg = document.getElementById('iso');
+const S = 30, OX = 380, OY = 150;              // escala y origen
+const W = 10, D = 8, H = 5.2;                   // cuarto (unidades)
+const P = (x,y,z) => [OX + (x - y) * S * .866, OY + (x + y) * S * .5 - z * S];
+const pts = a => a.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ');
+const C = { piso:'#a7724d', muro:'#e9e5de', muroSombra:'#d9d4cb', madera:'#7a5236', maderaClara:'#9a6a47',
+  tela:'#d7d2ca', blanco:'#f7f5f0', gris:'#77767a', azul:'#1c2643', verde:'#6d7b58', vidrio:'#c9d0de', marfil:'#efe9df' };
+const shade = (hex, k) => { const n = parseInt(hex.slice(1),16); let r=n>>16, g=n>>8&255, b=n&255;
+  r=Math.round(Math.min(255,r*k)); g=Math.round(Math.min(255,g*k)); b=Math.round(Math.min(255,b*k));
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1); };
+
+function caja(x0,y0,z0,x1,y1,z1,color,op=1){
+  const top=[P(x0,y0,z1),P(x1,y0,z1),P(x1,y1,z1),P(x0,y1,z1)];
+  const fx=[P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)];
+  const fy=[P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)];
+  return `<g opacity="${op.toFixed(3)}"><polygon points="${pts(fx)}" fill="${shade(color,.78)}"/><polygon points="${pts(fy)}" fill="${shade(color,.92)}"/><polygon points="${pts(top)}" fill="${shade(color,1.06)}"/></g>`;
+}
+/* Piezas de la lámina (en su orden), con su posición en el cuarto */
+const PIEZAS = [
+  {n:'Espejo de cuerpo completo, parota', t:'A medida', a:[0.1,2.8,4.9],
+    dib:(z,o)=>caja(0,2.2,.3+z,.16,3.4,4.8+z,C.madera,o)+caja(.16,2.35,.5+z,.2,3.25,4.6+z,C.vidrio,o)},
+  {n:'Sillón de lectura', t:'Liverpool', a:[1.3,6.7,2.6],
+    dib:(z,o)=>caja(.5,5.8,0+z,2.3,7.5,.9+z,C.tela,o)+caja(.35,5.8,.9+z,.8,7.5,2.5+z,C.tela,o)},
+  {n:'Lámpara de pie, luz cálida', t:'Liverpool', a:[2.6,7.6,4.4],
+    dib:(z,o)=>caja(2.55,7.55,0+z,2.65,7.65,3.5+z,C.gris,o)+caja(2.2,7.2,3.4+z,3.0,8.0,4.3+z,C.marfil,o)},
+  {n:'Tapetes a ambos lados de la cama', t:'Amazon', a:[7.95,3.4,.2],
+    dib:(z,o)=>caja(1.2,1.7,0+z,2.9,4.6,.06+z,C.tela,o)+caja(7.1,1.7,0+z,8.8,4.6,.06+z,C.tela,o)},
+  {n:'Lámpara de mesa, luz cálida', t:'Liverpool', a:[7.75,.75,2.6],
+    dib:(z,o)=>caja(7.65,.65,1.4+z,7.85,.85,1.9+z,C.marfil,o)+caja(7.45,.45,1.9+z,8.05,1.05,2.5+z,C.blanco,o)},
+  {n:'Cortinas: traslúcida ivory y blackout gris', t:'', a:[9.1,.2,5.0],
+    dib:(z,o)=>caja(8.3,0,0+z,8.65,.4,4.9+z,C.gris,o)+caja(8.65,.05,0+z,9.6,.12,4.9+z,C.marfil,o*.75)+caja(9.6,0,0+z,9.95,.4,4.9+z,C.gris,o)},
+  {n:'Macetas con pedestal', t:'', a:[9.2,2.5,2.6],
+    dib:(z,o)=>caja(8.95,2.25,0+z,9.45,2.75,1.3+z,C.madera,o)+caja(9.0,2.3,1.3+z,9.4,2.7,1.7+z,C.blanco,o)+
+      `<circle cx="${P(9.2,2.5,2.3+z)[0].toFixed(1)}" cy="${P(9.2,2.5,2.3+z)[1].toFixed(1)}" r="20" fill="${C.verde}" opacity="${o.toFixed(3)}"/>`}
+];
+const st = { plano:0, piso:0, muros:0, cama:0, pz:PIEZAS.map(()=>0), puntos:0 };
+
+function dibujar(){
+  let s = '';
+  /* planta: contorno que se traza */
+  const contorno = [P(0,0,0),P(W,0,0),P(W,D,0),P(0,D,0),P(0,0,0)];
+  let largo = 0; for (let i=1;i<contorno.length;i++) largo += Math.hypot(contorno[i][0]-contorno[i-1][0], contorno[i][1]-contorno[i-1][1]);
+  s += `<polygon points="${pts(contorno.slice(0,4))}" fill="${C.piso}" opacity="${st.piso.toFixed(3)}"/>`;
+  for (let y=.5; y<D; y+=.5){ const a=P(0,y,0), b=P(W,y,0); s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#8c5d3e" stroke-width=".8" opacity="${(st.piso*.55).toFixed(3)}"/>`; }
+  s += `<polyline points="${pts(contorno)}" fill="none" stroke="${C.azul}" stroke-width="1.4" stroke-dasharray="${largo}" stroke-dashoffset="${(largo*(1-st.plano)).toFixed(1)}"/>`;
+  /* puertas y ventana en planta (arcos de puerta) */
+  if (st.plano > .6){ const o=(st.plano-.6)/.4*(1-st.muros); const c=P(0,D,0), e=P(0,D-1.6,0), f=P(1.6,D,0);
+    s += `<path d="M${e[0]},${e[1]} A ${1.6*S},${1.6*S*.58} 0 0 1 ${f[0]},${f[1]}" fill="none" stroke="${C.azul}" stroke-width="1" opacity="${o.toFixed(3)}"/>`; }
+  /* muros que suben */
+  const h = H * st.muros;
+  if (h > .01){
+    s += caja(0,-.3,0,W,0,h,C.muro) + caja(-.3,-.3,0,0,D,h,C.muroSombra);
+    const v1=P(8.65,0,Math.min(h,1)), v2=P(9.6,0,Math.min(h,1)), v3=P(9.6,0,Math.min(h,4.6)), v4=P(8.65,0,Math.min(h,4.6));
+    if (h>1) s += `<polygon points="${pts([v1,v2,v3,v4])}" fill="${C.azul}" opacity=".9"/>`;
+    if (h>4.4){ const q=[P(3.9,0,3.3),P(6.1,0,3.3),P(6.1,0,4.5),P(3.9,0,4.5)]; s += `<polygon points="${pts(q)}" fill="${C.azul}"/><polygon points="${pts([P(4.2,0,3.75),P(5.8,0,3.75),P(5.8,0,3.9),P(4.2,0,3.9)])}" fill="#c9a96a"/>`; }
+  }
+  /* tapetes: van en el piso, antes que la cama */
+  if (st.pz[3] > 0) s += PIEZAS[3].dib((1-st.pz[3])*5, Math.min(1,st.pz[3]*1.4));
+  /* cama y burós (base) */
+  if (st.cama > 0){ const z=(1-st.cama)*4, o=st.cama;
+    s += caja(1.6,.2,0+z,2.8,1.4,1.4+z,C.maderaClara,o) + caja(2.9,0,0+z,7.1,.3,2.8+z,C.madera,o) + caja(3,.3,0+z,7,5.6,1.1+z,C.madera,o)
+       + caja(3.1,.4,1.1+z,6.9,5.5,1.6+z,C.blanco,o) + caja(3.3,.5,1.6+z,4.9,1.4,2+z,C.tela,o) + caja(5.1,.5,1.6+z,6.7,1.4,2+z,C.tela,o)
+       + caja(3.1,2.4,1.6+z,6.9,5.5,1.75+z,'#cfd3dc',o) + caja(7.2,.2,0+z,8.4,1.4,1.4+z,C.maderaClara,o); }
+  /* piezas de la lámina, en orden de atrás hacia adelante */
+  const orden = [5,0,4,6,1,2];
+  orden.forEach(i => { const p = st.pz[i]; if (p > 0) s += PIEZAS[i].dib((1-p)*5, Math.min(1,p*1.4)); });
+  /* puntos numerados, como en la lámina */
+  PIEZAS.forEach((pz,i)=>{ const p=st.pz[i]; if (p>.95){ const [x,y]=P(...pz.a); const o=Math.min(1,(p-.95)*20);
+    s += `<g opacity="${o}"><circle cx="${x}" cy="${y}" r="9" fill="${C.azul}"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-size="10" font-family="Inter Tight,sans-serif" fill="#fff">${i+1}</text></g>`; } });
+  svg.innerHTML = s;
+}
+const lista = document.getElementById('lista');
+lista.innerHTML = PIEZAS.map((p,i)=>`<li><span class="n">0${i+1}</span><span>${p.n}</span><span class="t">${p.t}</span></li>`).join('');
+const lis = [...lista.children];
+const etapas = [...document.querySelectorAll('#etapas span')];
+function marcar(){
+  lis.forEach((li,i)=>li.classList.toggle('on', st.pz[i] > .9));
+  const e = st.pz[6] > .95 ? 3 : st.cama > .1 ? 2 : st.muros > .05 ? 1 : 0;
+  etapas.forEach((s,i)=>s.classList.toggle('on', i===e));
+}
+
+/* ============================================================
+   2. Proyectos (de la galería de acadi.mx)
+   ============================================================ */
+const PROY = [
+  {t:'Terraza', tipo:'Interiorismo · Departamentos', f:[['corredor','cover'],['lamina-terraza','']], ent:'Render y lámina', pz:'Celosía a medida, lámparas industriales, puerta corrediza, sillas acapulco'},
+  {t:'Family Room', tipo:'Interiorismo · Estilo industrial', f:[['lamina-family','']], ent:'Lámina de decoración', pz:'Tapete, otomán de piel, repisas flotantes, lámparas, closet a medida'},
+  {t:'Cocina', tipo:'Interiorismo · Departamento tipo', f:[['lamina-cocina','']], ent:'Lámina de decoración', pz:'Cocina Cozumel, colgante Factory II, cerámico Brooklyn, mesa desplegable'},
+  {t:'Recámara de niños', tipo:'Interiorismo', f:[['lamina-ninos','']], ent:'Lámina de decoración', pz:'Muro a rayas en tres colores, ventilador, repisas, cestos de mimbre'},
+  {t:'Casa Sánchez-Arjona', tipo:'Arquitectura', f:[['sanchez-arjona','']], ent:'Planta y vista 3D', pz:'—'},
+  {t:'Renders', tipo:'Interiores y exteriores', f:[['patio','cover'],['recamara','cover'],['planta','cover']], ent:'Render', pz:'Patio, recámara y departamento'}
+];
+const cont = document.getElementById('paneles');
+cont.innerHTML = PROY.map((p,i)=>`
+  <article class="panel">
+    <div class="fig" data-i="${i}">
+      ${p.f.map((f,k)=>`<img class="${f[1]} ${k?'off':''}" src="img/${f[0]}.webp" loading="lazy" alt="${p.t}, imagen ${k+1}">`).join('')}
+      <span class="num">Fig. 0${1} / 0${p.f.length}</span>
+    </div>
+    <div class="info">
+      <div><span class="cap" style="color:#a9a59c">0${i+1} / 0${PROY.length}</span><h3 style="margin-top:14px">${p.t}</h3><p class="tipo">${p.tipo}</p></div>
+      <dl><dt>Proyecto</dt><dd>${p.t}</dd><dt>Entregable</dt><dd>${p.ent}</dd><dt>Piezas</dt><dd>${p.pz}</dd><dt>Diseño</dt><dd>Arq. Hanna Hdez. Gordillo</dd></dl>
+    </div>
+  </article>`).join('');
+cont.querySelectorAll('.fig').forEach(fig=>{
+  let k = 0; const imgs=[...fig.querySelectorAll('img')], num=fig.querySelector('.num');
+  fig.addEventListener('click',()=>{
+    if (imgs.length < 2){ const d=document.getElementById('dlg'); document.getElementById('dlg-img').src=imgs[0].src; document.getElementById('dlg-img').alt=imgs[0].alt; d.showModal(); return; }
+    imgs[k].classList.add('off'); k=(k+1)%imgs.length; imgs[k].classList.remove('off'); num.textContent=`Fig. 0${k+1} / 0${imgs.length}`;
+  });
+});
+document.getElementById('dlg-x').onclick=()=>document.getElementById('dlg').close();
+document.getElementById('dlg').addEventListener('click',e=>{ if(e.target.id==='dlg') e.target.close(); });
+
+/* frase: cada palabra en su span */
+const fr = document.getElementById('frase');
+fr.innerHTML = fr.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+
+/* ============================================================
+   3. Animaciones
+   ============================================================ */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!window.gsap || reduce){
+  Object.assign(st,{plano:1,piso:1,muros:1,cama:1,pz:PIEZAS.map(()=>1)}); dibujar(); marcar();
+  document.querySelectorAll('.frase .w').forEach(w=>w.style.color='var(--tinta)');
+  document.getElementById('lam-marco').style.clipPath='none'; document.getElementById('lam-img').style.transform='none';
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = new Lenis({lerp:.09});
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length>1){ e.preventDefault(); lenis.scrollTo(id); } }));
+
+  dibujar();
+  /* entrada: título y planta que se traza */
+  gsap.from('.armado h1 .l span',{yPercent:105,duration:1.1,ease:'power4.out',stagger:.08,delay:.1});
+  gsap.from('.bajada,.piezas,.etapas,.desliza',{opacity:0,y:12,duration:.9,delay:.7,stagger:.08});
+  gsap.to(st,{plano:1,duration:1.6,ease:'power2.inOut',delay:.3,onUpdate:()=>{dibujar();marcar();}});
+
+  /* al bajar: piso, muros, cama y cada pieza */
+  const tl = gsap.timeline({defaults:{ease:'power2.out'},onUpdate:()=>{dibujar();marcar();},
+    scrollTrigger:{trigger:'#armado',start:'top top',end:'+=260%',pin:true,scrub:.7}});
+  tl.to(st,{plano:1,duration:.01})
+    .to(st,{piso:1,duration:1})
+    .to(st,{muros:1,duration:1.4,ease:'power3.inOut'})
+    .to(st,{cama:1,duration:1});
+  PIEZAS.forEach((p,i)=>tl.to(st.pz,{[i]:1,duration:.8,ease:'back.out(1.4)'}, i? '-=.35' : '+=.1'));
+  tl.to({}, {duration:.8});
+  tl.to('.armado h1, .bajada',{opacity:.15,duration:.6},'-=0.8');
+
+  /* frase que se pinta palabra por palabra */
+  gsap.to('.frase .w',{color:'#1a1a1a',stagger:.04,ease:'none',scrollTrigger:{trigger:'.frase',start:'top 75%',end:'bottom 60%',scrub:true}});
+
+  /* la lámina se abre */
+  gsap.to('#lam-marco',{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.lamina',start:'top 90%',end:'top 15%',scrub:true}});
+  gsap.to('#lam-img',{scale:1,ease:'none',scrollTrigger:{trigger:'.lamina',start:'top 90%',end:'top 15%',scrub:true}});
+
+  /* paneles que se apilan */
+  const paneles = gsap.utils.toArray('.panel');
+  paneles.forEach((pn,i)=>{
+    if (i === paneles.length-1) return;
+    gsap.to(pn,{scale:.92,filter:'brightness(.75)',ease:'none',scrollTrigger:{trigger:paneles[i+1],start:'top bottom',end:'top 84px',scrub:true}});
+  });
+  gsap.from('.proyectos h2',{yPercent:40,opacity:0,duration:1,scrollTrigger:{trigger:'.proyectos',start:'top 80%'}});
+
+  /* servicios entran fila por fila */
+  gsap.from('.fila',{y:40,opacity:0,duration:.9,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'.servicios',start:'top 75%'}});
+
+  /* letras gigantes del pie */
+  gsap.from('#gigante span',{yPercent:100,stagger:.06,duration:1.1,ease:'power4.out',scrollTrigger:{trigger:'#gigante',start:'top 95%'}});
+}
+</script>
+</body>
+</html>
