@@ -69,16 +69,27 @@ img{display:block;max-width:100%}
 .proyectos{padding:0 32px 10vh}
 .proyectos .titulo{display:flex;justify-content:space-between;align-items:end;margin-bottom:5vh}
 .proyectos h2{font-family:var(--d);font-weight:400;font-size:clamp(56px,9vw,150px);line-height:.9;letter-spacing:-.03em}
-.panel{position:sticky;top:84px;height:calc(100vh - 116px);min-height:520px;margin-bottom:6vh;display:grid;grid-template-columns:1.45fr 1fr;background:#f6f5f1;border:1px solid #dcd9d1;transform-origin:center top;will-change:transform}
-.panel .fig{position:relative;overflow:hidden;background:#fff;cursor:pointer}
-.panel .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s}
-.panel .fig img.cover{object-fit:cover}
-.panel .fig img.off{opacity:0}
-.panel .fig .num{position:absolute;left:16px;bottom:14px;font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--gris);background:rgba(255,255,255,.85);padding:2px 6px}
-.panel .info{background:#3d3b37;color:#ecebe6;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
-.panel .info h3{font-family:var(--d);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1}
+.panel{position:relative;margin-bottom:8vh;display:grid;grid-template-columns:minmax(0,2.5fr) minmax(300px,1fr);background:#f6f5f1;border:1px solid #dcd9d1}
+.panel .fig{position:relative;display:flex;flex-direction:column;background:#fff;min-height:0}
+.panel .ver{position:relative;aspect-ratio:1334/750;max-height:calc(100vh - 170px);overflow:hidden;cursor:zoom-in;display:block;width:100%;padding:0}
+.panel .ver img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.panel .ver img.cover{object-fit:cover}
+.panel .ver img.off{opacity:0}
+.panel .ver:hover img:not(.off){transform:scale(1.015)}
+.panel .ver .lupa{position:absolute;right:14px;top:14px;background:var(--tinta);color:#fff;padding:8px 13px;border-radius:99px;font-size:13px;display:flex;gap:8px;align-items:center;opacity:.92;transition:opacity .3s}
+.panel .ver:hover .lupa{opacity:1}
+.panel .barra-fig{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid #e6e3dc;background:#fff}
+.panel .tabs{display:flex;gap:6px}
+.panel .tabs button{font-size:13px;padding:6px 12px;border:1px solid #d6d2ca;border-radius:99px;color:#55524c;transition:background .25s,color .25s,border-color .25s}
+.panel .tabs button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.panel .tabs button:hover{border-color:var(--tinta)}
+.panel .num{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--gris)}
+.panel .info{background:#3d3b37;color:#ecebe6;padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.panel .info h3{font-family:var(--d);font-weight:400;font-size:clamp(30px,2.8vw,46px);line-height:1}
 .panel .info .tipo{color:#bdb9b0;margin-top:10px}
-.panel dl{display:grid;grid-template-columns:110px 1fr;font-size:13px}
+.panel .info .abrir{align-self:flex-start;margin-top:22px;border:1px solid #77746d;border-radius:99px;padding:9px 16px;font-size:13px;transition:background .25s,color .25s}
+.panel .info .abrir:hover{background:#ecebe6;color:var(--tinta)}
+.panel dl{display:grid;grid-template-columns:96px 1fr;font-size:13px}
 .panel dt,.panel dd{padding:9px 0;border-top:1px solid #5a5751}
 .panel dt{color:#a9a59c}
 
@@ -106,10 +117,34 @@ img{display:block;max-width:100%}
 .gigante span{display:inline-block}
 .aviso{display:flex;justify-content:space-between;color:#8f97b0;font-size:12px;margin-top:18px}
 
-dialog{border:0;padding:0;margin:auto;max-width:min(1334px,94vw);background:#fff}
-dialog::backdrop{background:rgba(236,235,230,.96)}
-dialog img{width:100%;height:auto}
-dialog button{position:fixed;top:22px;right:32px}
+/* ---------- visor de planos ---------- */
+.visor{position:fixed;inset:0;z-index:100;background:#1d1c1a;color:#ecebe6;display:grid;grid-template-rows:auto 1fr auto;opacity:0;pointer-events:none;transition:opacity .35s}
+.visor.abierto{opacity:1;pointer-events:auto}
+.v-top{display:flex;align-items:center;gap:20px;padding:16px 24px;border-bottom:1px solid #34322e}
+.v-tit{font-family:var(--d);font-size:20px}
+.v-tipo{color:#a9a59c;font-size:13px}
+.v-cnt{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#a9a59c}
+.v-zoom{display:flex;align-items:center;border:1px solid #4a4843;border-radius:99px}
+.v-zoom button{width:38px;height:34px;font-size:18px;line-height:1}
+.v-zoom button:disabled{opacity:.3;cursor:default}
+.v-pct{min-width:48px;text-align:center;font-size:12px;color:#c9c6be}
+.v-x{border:1px solid #4a4843;border-radius:99px;padding:8px 16px;font-size:13px}
+.v-x:hover,.v-zoom button:not(:disabled):hover{background:#ecebe6;color:var(--tinta)}
+.v-escena{position:relative;overflow:hidden;touch-action:none;cursor:zoom-in;display:flex;align-items:center;justify-content:center;padding:24px 80px}
+.v-escena.z{cursor:grab}.v-escena.arr{cursor:grabbing}
+.v-escena img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;transform-origin:center;will-change:transform;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.v-flecha{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(236,235,230,.1);border:1px solid #4a4843;font-size:20px;z-index:2}
+.v-flecha:hover{background:#ecebe6;color:var(--tinta)}
+.v-prev{left:18px}.v-next{right:18px}
+.v-pie{border-top:1px solid #34322e;padding:12px 24px 14px}
+.v-tira{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin}
+.v-tira button{flex:0 0 auto;height:56px;border:2px solid transparent;opacity:.5;transition:opacity .2s,border-color .2s;background:#fff;padding:0}
+.v-tira button img{height:100%;width:auto}
+.v-tira button:hover{opacity:.85}
+.v-tira button[aria-current="true"]{opacity:1;border-color:#ecebe6}
+.v-ayuda{font-size:12px;color:#8d8a83;margin-top:8px}
+.lamina .marco{cursor:zoom-in}
+.lamina .pie button{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- celular ---------- */
 @media (max-width:900px){
@@ -132,9 +167,22 @@ dialog button{position:fixed;top:22px;right:32px}
   .frase .meta{flex-direction:column;gap:6px;margin-top:36px}
   .lamina,.proyectos,.servicios{padding-left:18px;padding-right:18px}
   .lamina .marco{clip-path:inset(6% 8% 6% 8%)}
-  .panel{grid-template-columns:1fr;grid-template-rows:1fr auto;top:70px;height:calc(100svh - 90px);min-height:0}
-  .panel .info{padding:20px}
+  .panel{grid-template-columns:1fr;margin-bottom:6vh}
+  .panel .info{padding:18px 20px;gap:0}
+  .panel .info .abrir{display:none}
   .panel dl{display:none}
+  .panel .ver .lupa{padding:6px 11px;font-size:12px}
+  .panel .tabs button{padding:5px 10px;font-size:12px}
+  .v-top{flex-wrap:wrap;gap:8px 14px;padding:12px 14px}
+  .v-tit{font-size:17px}
+  .v-tipo{display:none}
+  .v-cnt{margin-left:0;order:3}
+  .v-zoom{order:4}
+  .v-x{margin-left:auto}
+  .v-escena{padding:10px}
+  .v-flecha{top:auto;bottom:12px;transform:none;width:42px;height:42px}
+  .v-pie{padding:10px 14px 12px}
+  .v-tira button{height:44px}
   .fila{grid-template-columns:40px 1fr}
   .fila p{grid-column:2;opacity:1;transform:none;margin-top:8px}
   .contacto{padding:12vh 18px 24px}
@@ -182,12 +230,12 @@ dialog button{position:fixed;top:22px;right:32px}
   <!-- 3 · La lámina real -->
   <section class="lamina">
     <div class="marco" id="lam-marco"><img id="lam-img" src="img/lamina-recppal.webp" width="1334" height="750" alt="Lámina de decoración de la recámara principal, por la Arq. Hanna Hdez. Gordillo"></div>
-    <div class="pie cap"><span>Así se entrega: la lámina de la recámara principal</span><span>Por Arq. Hanna Hdez. Gordillo</span></div>
+    <div class="pie cap"><span>Así se entrega: la lámina de la recámara principal · <button type="button" id="lam-ver" class="cap">Verla en grande</button></span><span>Por Arq. Hanna Hdez. Gordillo</span></div>
   </section>
 
   <!-- 4 · Proyectos -->
   <section class="proyectos" id="proyectos">
-    <div class="titulo"><h2>Proyectos</h2><span class="cap" style="color:var(--gris)">Toca la imagen para ver más</span></div>
+    <div class="titulo"><h2>Proyectos</h2><span class="cap" style="color:var(--gris)">Toca cualquier plano o lámina para verlo en grande</span></div>
     <div id="paneles"></div>
   </section>
 
@@ -216,7 +264,20 @@ dialog button{position:fixed;top:22px;right:32px}
   </section>
 </main>
 
-<dialog id="dlg" aria-label="Imagen completa"><button id="dlg-x" class="cap">Cerrar</button><img id="dlg-img" src="" alt=""></dialog>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de planos y láminas" aria-hidden="true">
+  <div class="v-top">
+    <div><div class="v-tit" id="v-tit"></div><div class="v-tipo" id="v-tipo"></div></div>
+    <span class="v-cnt" id="v-cnt"></span>
+    <div class="v-zoom"><button type="button" id="v-menos" aria-label="Alejar">−</button><span class="v-pct" id="v-pct">100%</span><button type="button" id="v-mas" aria-label="Acercar">+</button></div>
+    <button type="button" class="v-x" id="v-x">Cerrar ✕</button>
+  </div>
+  <div class="v-escena" id="v-escena">
+    <img id="v-img" src="" alt="" draggable="false">
+    <button type="button" class="v-flecha v-prev" id="v-prev" aria-label="Anterior">←</button>
+    <button type="button" class="v-flecha v-next" id="v-next" aria-label="Siguiente">→</button>
+  </div>
+  <div class="v-pie"><div class="v-tira" id="v-tira"></div><p class="v-ayuda" id="v-ayuda">Doble clic o rueda del mouse para acercar · arrastra para moverte · ← → para cambiar · Esc para cerrar</p></div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -309,35 +370,139 @@ function marcar(){
 /* ============================================================
    2. Proyectos (de la galería de acadi.mx)
    ============================================================ */
+/* tipo: Render, Lámina o Planta. w,h = tamaño real del archivo */
+const IM = {
+  'corredor':[800,600],'patio':[800,600],'recamara':[800,600],'planta':[800,600],
+  'lamina-terraza':[1334,750],'lamina-family':[1334,750],'lamina-cocina':[1334,750],'lamina-ninos':[1334,750],'lamina-recppal':[1334,750],'sanchez-arjona':[1334,750]
+};
 const PROY = [
-  {t:'Terraza', tipo:'Interiorismo · Departamentos', f:[['corredor','cover'],['lamina-terraza','']], ent:'Render y lámina', pz:'Celosía a medida, lámparas industriales, puerta corrediza, sillas acapulco'},
-  {t:'Family Room', tipo:'Interiorismo · Estilo industrial', f:[['lamina-family','']], ent:'Lámina de decoración', pz:'Tapete, otomán de piel, repisas flotantes, lámparas, closet a medida'},
-  {t:'Cocina', tipo:'Interiorismo · Departamento tipo', f:[['lamina-cocina','']], ent:'Lámina de decoración', pz:'Cocina Cozumel, colgante Factory II, cerámico Brooklyn, mesa desplegable'},
-  {t:'Recámara de niños', tipo:'Interiorismo', f:[['lamina-ninos','']], ent:'Lámina de decoración', pz:'Muro a rayas en tres colores, ventilador, repisas, cestos de mimbre'},
-  {t:'Casa Sánchez-Arjona', tipo:'Arquitectura', f:[['sanchez-arjona','']], ent:'Planta y vista 3D', pz:'—'},
-  {t:'Renders', tipo:'Interiores y exteriores', f:[['patio','cover'],['recamara','cover'],['planta','cover']], ent:'Render', pz:'Patio, recámara y departamento'}
+  {t:'Terraza', tipo:'Interiorismo · Departamentos', f:[['corredor','Render','cover'],['lamina-terraza','Lámina','']], ent:'Render y lámina', pz:'Celosía a medida, lámparas industriales, puerta corrediza, sillas acapulco'},
+  {t:'Family Room', tipo:'Interiorismo · Estilo industrial', f:[['lamina-family','Lámina','']], ent:'Lámina de decoración', pz:'Tapete, otomán de piel, repisas flotantes, lámparas, closet a medida'},
+  {t:'Cocina', tipo:'Interiorismo · Departamento tipo', f:[['lamina-cocina','Lámina','']], ent:'Lámina de decoración', pz:'Cocina Cozumel, colgante Factory II, cerámico Brooklyn, mesa desplegable'},
+  {t:'Recámara de niños', tipo:'Interiorismo', f:[['lamina-ninos','Lámina','']], ent:'Lámina de decoración', pz:'Muro a rayas en tres colores, ventilador, repisas, cestos de mimbre'},
+  {t:'Casa Sánchez-Arjona', tipo:'Arquitectura', f:[['sanchez-arjona','Planta y 3D','']], ent:'Planta y vista 3D', pz:'—'},
+  {t:'Renders', tipo:'Interiores y exteriores', f:[['patio','Patio','cover'],['recamara','Recámara','cover'],['planta','Departamento','cover']], ent:'Render', pz:'Patio, recámara y departamento'}
 ];
+/* todas las imágenes en un solo recorrido para el visor (la lámina de la recámara principal va primero) */
+const GAL = [{src:'lamina-recppal', t:'Recámara principal', k:'Lámina'}];
+PROY.forEach(p=>p.f.forEach(f=>{ f.g = GAL.length; GAL.push({src:f[0], t:p.t, k:f[1]}); }));
+
 const cont = document.getElementById('paneles');
 cont.innerHTML = PROY.map((p,i)=>`
   <article class="panel">
-    <div class="fig" data-i="${i}">
-      ${p.f.map((f,k)=>`<img class="${f[1]} ${k?'off':''}" src="img/${f[0]}.webp" loading="lazy" alt="${p.t}, imagen ${k+1}">`).join('')}
-      <span class="num">Fig. 0${1} / 0${p.f.length}</span>
+    <div class="fig">
+      <button type="button" class="ver" aria-label="Ver ${p.t} en grande">
+        ${p.f.map((f,k)=>`<img class="${f[2]} ${k?'off':''}" src="img/${f[0]}.webp" width="${IM[f[0]][0]}" height="${IM[f[0]][1]}" loading="lazy" alt="${p.t}: ${f[1].toLowerCase()}">`).join('')}
+        <span class="lupa">⤢ Ampliar</span>
+      </button>
+      <div class="barra-fig">
+        <div class="tabs" role="group" aria-label="Imágenes de ${p.t}">${p.f.map((f,k)=>`<button type="button" data-k="${k}" aria-pressed="${k===0}">${f[1]}</button>`).join('')}</div>
+        <span class="num">${p.f.length>1?`1 de ${p.f.length}`:''}</span>
+      </div>
     </div>
     <div class="info">
-      <div><span class="cap" style="color:#a9a59c">0${i+1} / 0${PROY.length}</span><h3 style="margin-top:14px">${p.t}</h3><p class="tipo">${p.tipo}</p></div>
+      <div><span class="cap" style="color:#a9a59c">0${i+1} / 0${PROY.length}</span><h3 style="margin-top:14px">${p.t}</h3><p class="tipo">${p.tipo}</p>
+        <button type="button" class="abrir">Ver ${p.f.length>1?'imágenes':p.f[0][1].toLowerCase()} en grande →</button></div>
       <dl><dt>Proyecto</dt><dd>${p.t}</dd><dt>Entregable</dt><dd>${p.ent}</dd><dt>Piezas</dt><dd>${p.pz}</dd><dt>Diseño</dt><dd>Arq. Hanna Hdez. Gordillo</dd></dl>
     </div>
   </article>`).join('');
-cont.querySelectorAll('.fig').forEach(fig=>{
-  let k = 0; const imgs=[...fig.querySelectorAll('img')], num=fig.querySelector('.num');
-  fig.addEventListener('click',()=>{
-    if (imgs.length < 2){ const d=document.getElementById('dlg'); document.getElementById('dlg-img').src=imgs[0].src; document.getElementById('dlg-img').alt=imgs[0].alt; d.showModal(); return; }
-    imgs[k].classList.add('off'); k=(k+1)%imgs.length; imgs[k].classList.remove('off'); num.textContent=`Fig. 0${k+1} / 0${imgs.length}`;
-  });
+cont.querySelectorAll('.panel').forEach((pn,i)=>{
+  const p = PROY[i]; let k = 0;
+  const imgs=[...pn.querySelectorAll('.ver img')], tabs=[...pn.querySelectorAll('.tabs button')], num=pn.querySelector('.num');
+  const mostrar = n => { imgs[k].classList.add('off'); k=n; imgs[k].classList.remove('off');
+    tabs.forEach((t,m)=>t.setAttribute('aria-pressed', m===k)); if (p.f.length>1) num.textContent=`${k+1} de ${p.f.length}`; };
+  tabs.forEach((t,m)=>t.addEventListener('click',()=>mostrar(m)));
+  pn.querySelector('.ver').addEventListener('click',()=>abrirVisor(p.f[k].g));
+  pn.querySelector('.abrir').addEventListener('click',()=>abrirVisor(p.f[k].g));
 });
-document.getElementById('dlg-x').onclick=()=>document.getElementById('dlg').close();
-document.getElementById('dlg').addEventListener('click',e=>{ if(e.target.id==='dlg') e.target.close(); });
+
+/* ---------------- visor ---------------- */
+const V = { el:document.getElementById('visor'), img:document.getElementById('v-img'), esc:document.getElementById('v-escena'),
+  i:0, z:1, x:0, y:0, ptr:new Map(), pinch:null, arr:null, foco:null };
+const ZMAX = 3;
+document.getElementById('v-tira').innerHTML = GAL.map((g,n)=>`<button type="button" data-n="${n}" aria-label="${g.t}: ${g.k}"><img src="img/${g.src}.webp" alt="" loading="lazy"></button>`).join('');
+const tira = [...document.querySelectorAll('#v-tira button')];
+tira.forEach(b=>b.addEventListener('click',()=>irA(+b.dataset.n)));
+
+function limites(){
+  const r = V.esc.getBoundingClientRect(), w = V.img.offsetWidth*V.z, h = V.img.offsetHeight*V.z;
+  const mx = Math.max(0,(w - r.width + 48)/2), my = Math.max(0,(h - r.height + 48)/2);
+  V.x = Math.min(mx, Math.max(-mx, V.x)); V.y = Math.min(my, Math.max(-my, V.y));
+}
+function pintar(anim){
+  limites();
+  V.img.style.transition = anim ? 'transform .35s cubic-bezier(.2,.7,.2,1)' : 'none';
+  V.img.style.transform = `translate(${V.x}px,${V.y}px) scale(${V.z})`;
+  document.getElementById('v-pct').textContent = Math.round(V.z*100)+'%';
+  document.getElementById('v-menos').disabled = V.z<=1.001; document.getElementById('v-mas').disabled = V.z>=ZMAX-.001;
+  V.esc.classList.toggle('z', V.z>1.001);
+}
+/* acercar manteniendo fijo el punto (px,py) relativo al centro de la escena */
+function zoomA(z, px=0, py=0, anim=true){
+  z = Math.min(ZMAX, Math.max(1, z)); const f = z/V.z;
+  V.x = px - (px - V.x)*f; V.y = py - (py - V.y)*f; V.z = z; if (z===1){ V.x=0; V.y=0; } pintar(anim);
+}
+function sobreImg(e){ const r=V.img.getBoundingClientRect(); return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom; }
+function centro(e){ const r=V.esc.getBoundingClientRect(); return [e.clientX - r.left - r.width/2, e.clientY - r.top - r.height/2]; }
+function irA(n){
+  V.i = (n + GAL.length) % GAL.length; const g = GAL[V.i];
+  V.img.src = `img/${g.src}.webp`; V.img.alt = `${g.t}: ${g.k}`;
+  document.getElementById('v-tit').textContent = g.t;
+  document.getElementById('v-tipo').textContent = g.k + ' · Arq. Hanna Hdez. Gordillo';
+  document.getElementById('v-cnt').textContent = `${V.i+1} / ${GAL.length}`;
+  tira.forEach((b,m)=>b.setAttribute('aria-current', m===V.i)); tira[V.i].scrollIntoView({block:'nearest',inline:'center'});
+  V.z=1; V.x=0; V.y=0; pintar(false);
+}
+function abrirVisor(n){
+  V.foco = document.activeElement; irA(n);
+  V.el.classList.add('abierto'); V.el.setAttribute('aria-hidden','false'); document.documentElement.style.overflow='hidden';
+  window.__lenis && window.__lenis.stop(); document.getElementById('v-x').focus();
+}
+function cerrarVisor(){
+  V.el.classList.remove('abierto'); V.el.setAttribute('aria-hidden','true'); document.documentElement.style.overflow='';
+  window.__lenis && window.__lenis.start(); V.foco && V.foco.focus({preventScroll:true});
+}
+document.getElementById('v-x').onclick = cerrarVisor;
+document.getElementById('v-prev').onclick = ()=>irA(V.i-1);
+document.getElementById('v-next').onclick = ()=>irA(V.i+1);
+document.getElementById('v-mas').onclick = ()=>zoomA(V.z+.75);
+document.getElementById('v-menos').onclick = ()=>zoomA(V.z-.75);
+document.getElementById('lam-ver').onclick = ()=>abrirVisor(0);
+document.getElementById('lam-marco').addEventListener('click',()=>abrirVisor(0));
+document.addEventListener('keydown',e=>{
+  if (!V.el.classList.contains('abierto')) return;
+  if (e.key==='Escape') cerrarVisor();
+  else if (e.key==='ArrowRight') irA(V.i+1);
+  else if (e.key==='ArrowLeft') irA(V.i-1);
+  else if (e.key==='+'||e.key==='=') zoomA(V.z+.75);
+  else if (e.key==='-') zoomA(V.z-.75);
+});
+V.esc.addEventListener('wheel',e=>{ e.preventDefault(); const [px,py]=centro(e); zoomA(V.z*Math.exp(-e.deltaY*.0018),px,py,false); },{passive:false});
+V.esc.addEventListener('dblclick',e=>{ if (e.target.closest('button') || !sobreImg(e)) return; const [px,py]=centro(e); zoomA(V.z>1.05?1:2.2,px,py); });
+/* arrastrar con mouse o dedo; pellizcar con dos dedos; doble toque en celular */
+let ultimoToque = 0;
+V.esc.addEventListener('pointerdown',e=>{
+  if (e.target.closest('button')) return;
+  V.esc.setPointerCapture(e.pointerId); V.ptr.set(e.pointerId,[e.clientX,e.clientY]); V.inicio=[e.clientX,e.clientY];
+  if (V.ptr.size===2){ const [a,b]=[...V.ptr.values()]; V.pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]), z:V.z}; V.arr=null; }
+  else { V.arr={x:e.clientX-V.x, y:e.clientY-V.y, mov:false}; }
+  if (e.pointerType==='touch' && V.ptr.size===1){ const t=Date.now(); if (t-ultimoToque<300 && sobreImg(e)){ const [px,py]=centro(e); zoomA(V.z>1.05?1:2.2,px,py); V.arr=null; } ultimoToque=t; }
+});
+V.esc.addEventListener('pointermove',e=>{
+  if (!V.ptr.has(e.pointerId)) return; V.ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if (V.pinch && V.ptr.size===2){ const [a,b]=[...V.ptr.values()]; const r=V.esc.getBoundingClientRect();
+    zoomA(V.pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/V.pinch.d,(a[0]+b[0])/2-r.left-r.width/2,(a[1]+b[1])/2-r.top-r.height/2,false); return; }
+  if (V.arr && V.z>1.001){ V.arr.mov=true; V.esc.classList.add('arr'); V.x=e.clientX-V.arr.x; V.y=e.clientY-V.arr.y; pintar(false); }
+});
+const soltar = e=>{ V.ptr.delete(e.pointerId); if (V.ptr.size<2) V.pinch=null; if (!V.ptr.size){ V.arr=null; V.esc.classList.remove('arr'); } };
+V.esc.addEventListener('pointerup',soltar); V.esc.addEventListener('pointercancel',soltar);
+/* clic en el fondo oscuro cierra */
+V.esc.addEventListener('click',e=>{ if (e.target.closest('button') || sobreImg(e) || V.z>1.001) return;
+  if (V.inicio && Math.hypot(e.clientX-V.inicio[0], e.clientY-V.inicio[1])>6) return; cerrarVisor(); });
+window.addEventListener('resize',()=>{ if (V.el.classList.contains('abierto')) pintar(false); });
+function ayuda(){ if (!matchMedia('(pointer:coarse)').matches) return;
+  document.getElementById('v-ayuda').textContent = (innerHeight>innerWidth ? 'Gira el celular para verla más grande · ' : '') + 'Doble toque o pellizca para acercar · arrastra para moverte'; }
+ayuda(); window.addEventListener('resize', ayuda);
 
 /* frase: cada palabra en su span */
 const fr = document.getElementById('frase');
@@ -353,7 +518,7 @@ if (!window.gsap || reduce){
   document.getElementById('lam-marco').style.clipPath='none'; document.getElementById('lam-img').style.transform='none';
 } else {
   gsap.registerPlugin(ScrollTrigger);
-  const lenis = new Lenis({lerp:.09});
+  const lenis = new Lenis({lerp:.09}); window.__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length>1){ e.preventDefault(); lenis.scrollTo(id); } }));
@@ -382,11 +547,11 @@ if (!window.gsap || reduce){
   gsap.to('#lam-marco',{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:'.lamina',start:'top 90%',end:'top 15%',scrub:true}});
   gsap.to('#lam-img',{scale:1,ease:'none',scrollTrigger:{trigger:'.lamina',start:'top 90%',end:'top 15%',scrub:true}});
 
-  /* paneles que se apilan */
-  const paneles = gsap.utils.toArray('.panel');
-  paneles.forEach((pn,i)=>{
-    if (i === paneles.length-1) return;
-    gsap.to(pn,{scale:.92,filter:'brightness(.75)',ease:'none',scrollTrigger:{trigger:paneles[i+1],start:'top bottom',end:'top 84px',scrub:true}});
+  /* cada proyecto se descubre al llegar */
+  gsap.utils.toArray('.panel').forEach(pn=>{
+    gsap.fromTo(pn.querySelector('.ver'),{clipPath:'inset(14% 10% 14% 10%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',scrollTrigger:{trigger:pn,start:'top 92%',end:'top 35%',scrub:true}});
+    gsap.fromTo(pn.querySelectorAll('.ver img'),{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:pn,start:'top 92%',end:'top 35%',scrub:true}});
+    gsap.from(pn.querySelectorAll('.info > div > *, .barra-fig'),{y:24,opacity:0,stagger:.06,duration:.8,ease:'power3.out',scrollTrigger:{trigger:pn,start:'top 70%'}});
   });
   gsap.from('.proyectos h2',{yPercent:40,opacity:0,duration:1,scrollTrigger:{trigger:'.proyectos',start:'top 80%'}});
 
